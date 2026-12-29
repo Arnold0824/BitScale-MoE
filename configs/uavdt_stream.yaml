@@ -1,0 +1,38 @@
+project_name: BitScale_MoE_UAVDT_Stream
+seed: 20261224
+dataset_name: uavdt
+data_root: ./data/uavdt
+e1_model: yolo26n.pt
+e2_model: yolo26n-p2.yaml
+e2_pretrained: yolo26n.pt
+e1_precision: int8
+e2_precision: fp16
+num_classes: 3  # car, truck, bus
+
+grid:
+  rows: 3
+  cols: 3
+  overlap: 0.15
+  tile_size: 640
+  scout_size: 640
+
+router:
+  alpha_density: 0.40
+  beta_uncertainty: 0.35
+  gamma_weak: 0.25
+  small_area_ratio: 0.0025
+  k_max: 4
+  k_default: 2
+
+elastic:
+  levels: [0, 1, 2, 4]
+  ema_alpha: 0.30
+  thresholds: [0.12, 0.30, 0.55]
+  hysteresis: 0.04
+  min_dwell_frames: 5
+  top_m_tiles: 2
+
+stream:
+  split_by_sequence: true
+  train_frame_stride: 5
+  test_max_frames: 1000

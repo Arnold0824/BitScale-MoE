@@ -1,0 +1,18 @@
+# Core runtime (install PyTorch matching local CUDA on workstation or JetPack on Jetson Orin NX)
+numpy>=1.26
+scipy>=1.11
+pyyaml>=6.0
+opencv-python-headless>=4.9
+pillow>=10.0
+ultralytics>=8.3.0
+pycocotools>=2.0.7
+onnx>=1.16
+onnxruntime>=1.18
+matplotlib>=3.8
+pandas>=2.1
+tqdm>=4.66
+pytest>=8.0
+# Optional (NVIDIA TensorRT 10.x on desktop GPU or TensorRT 8.5.x via JetPack on Jetson Orin NX):
+# tensorrt
+# pycuda
+# jetson-stats

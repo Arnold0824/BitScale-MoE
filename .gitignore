@@ -1,0 +1,37 @@
+# Datasets, pretrained weights, TensorRT engines, logs, and caches (NEVER commit)
+data/
+runs/
+weights/
+engines/
+outputs/
+baselines/
+return_package_*/
+dist/
+figures/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.plan
+*.npz
+*.cache
+*.log
+*.tar.gz
+*.zip
+
+# Unpublished manuscripts, internal planning notes, and local figure-assembly scripts
+manuscript_*/
+docs/
+RETURN_MANIFEST.json
+scripts/build_*_fig*.py
+scripts/render_teaser_*.py
+scripts/plot_*_figures.py
+scripts/build_return_pack.py
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+.env
+.env.*

@@ -1,0 +1,45 @@
+project_name: BitScale_MoE_AITODv2
+seed: 20261224
+dataset_name: aitodv2
+data_root: ./data/aitodv2
+e1_model: yolo26n.pt
+e2_model: yolo26n-p2.yaml
+e2_pretrained: yolo26n.pt
+e1_precision: int8
+e2_precision: fp16
+num_classes: 8
+
+grid:
+  rows: 2
+  cols: 2
+  overlap: 0.20
+  tile_size: 640
+  scout_size: 640
+
+router:
+  alpha_density: 0.45
+  beta_uncertainty: 0.35
+  gamma_weak: 0.20
+  small_area_ratio: 0.0016  # AI-TOD-v2 mean ~12.8px on 800x800
+  conf_low: 0.02
+  conf_high: 0.40
+  conformal_threshold: 0.30
+  min_score_threshold: 0.04
+  k_max: 2
+  k_default: 2
+
+fusion:
+  handoff_px: 20.0
+  ramp_margin_ratio: 0.15
+  seam_iou_thresh: 0.50
+
+train:
+  data_yaml: ./data/aitodv2/aitodv2.yaml
+  epochs_e1: 120
+  epochs_e2: 120
+  batch_e1: 16
+  batch_e2: 12
+  imgsz_e1: 640
+  imgsz_e2: 640
+  seeds: [20261224, 20261225, 20261226]
+  calib_samples: 1000
